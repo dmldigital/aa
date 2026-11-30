@@ -41,7 +41,6 @@ const ASTRO_PAGES: string[] = [
   '/meisterwerk-exklusive/unsere-leistungen/',
   '/projekte/',
   '/qualifikationen/',
-  '/reviews/',
   '/samet-erenuglu/',
   '/schnellkontakt/',
   '/services/glatte-waende/',
