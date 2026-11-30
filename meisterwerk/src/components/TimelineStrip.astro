@@ -17,7 +17,7 @@ const { items, title, class: className = '' } = Astro.props;
 <section data-tl-scene class:list={['hidden px-page pt-section lg:block', className]}>
   <div class="mx-auto flex w-full max-w-page">
     <h2 class="m-0 w-[14%] self-center font-display text-h3 font-medium text-ink" set:html={title} />
-    <div class="w-[86%] py-10 font-[-apple-system,BlinkMacSystemFont,'Segoe_UI',system-ui,sans-serif]">
+    <div class="w-[86%] py-10 font-display">
       <Timeline items={items} />
     </div>
   </div>

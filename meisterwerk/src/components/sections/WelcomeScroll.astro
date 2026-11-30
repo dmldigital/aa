@@ -92,7 +92,7 @@ import { flugEndDesktop } from '../../data/flug';
             data-anim-dur={home ? undefined : 'slow'}
           >
             <Heading
-              class="font-display text-h2 font-medium text-gold"
+              class={Heading === 'h1' ? 'font-display text-h1 font-medium text-ink' : 'font-display text-h2 font-medium text-gold'}
               set:html={heading}
             />
           </div>
@@ -172,7 +172,6 @@ import { flugEndDesktop } from '../../data/flug';
 
 <script>
   import { gsap } from '../../scripts/motion';
-  import '../../scripts/home/welcome-chain.js';
   import '../../scripts/home/welcome-enter.js';
   import '../../scripts/home/welcome-zoom.js';
   import '../../scripts/home/welcome-grow.js';
@@ -181,23 +180,8 @@ import { flugEndDesktop } from '../../data/flug';
   if (scene) {
     const stack = scene.querySelector<HTMLElement>('[data-ws-stack]')!;
     const wrap = scene.querySelector<HTMLElement>('[data-ws-pin]')!;
-    const closing = scene.querySelector<HTMLElement>('[data-ws-closing]');
     const imgs = [...stack.querySelectorAll<HTMLElement>('[data-ws-img]')];
     const mm = gsap.matchMedia();
-
-    // Desktop: Die Bilder haben keine Eingangsanimation, sie laufen nur beim Scrollen mit
-    mm.add('(min-width: 1025px) and (prefers-reduced-motion: no-preference)', () => {
-      // Schlussüberschrift gleitet unter dem Text herein, sobald das letzte Bild ankommt (Startseite: kommt mit der Kette)
-      if (!closing || scene.hasAttribute('data-ws-home')) return;
-      gsap.set(closing, { opacity: 0, x: -60 });
-      gsap.to(closing, {
-        opacity: 1,
-        x: 0,
-        duration: 1.25,
-        ease: 'css',
-        scrollTrigger: { trigger: imgs[imgs.length - 1], start: 'top 55%', once: true },
-      });
-    });
 
     // Tablet und Handy: Sobald das Ende des Blocks den unteren Bildschirmrand erreicht, hält die Seite an: oben bleibt das
     // Textende stehen, unten schieben sich das zweite und dritte Bild von rechts über das erste
@@ -205,7 +189,6 @@ import { flugEndDesktop } from '../../data/flug';
       // Startseite: eigener Ablauf in scripts/home/welcome-grow.js
       if (imgs.length < 2 || scene.hasAttribute('data-ws-home')) return;
       gsap.set(imgs.slice(1), { xPercent: 100 });
-      if (closing) gsap.set(closing, { opacity: 0, x: -40 });
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: wrap,
@@ -220,7 +203,6 @@ import { flugEndDesktop } from '../../data/flug';
       imgs.slice(1).forEach((img, i) => {
         tl.to(img, { xPercent: 0, duration: 1, ease: 'power2.inOut' }, i === 0 ? undefined : '+=0.15');
       });
-      if (closing) tl.to(closing, { opacity: 1, x: 0, duration: 0.7, ease: 'power2.out' }, '>-0.1');
     });
   }
 </script>

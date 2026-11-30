@@ -24,35 +24,3 @@ const f = footers[siteKey];
   <Button href={href(f.contactHref)} data-frage-btn>Schreiben Sie uns</Button>
 </div>
 
-<script>
-  import { gsap } from '../../scripts/motion';
-
-  // Auftritt über IntersectionObserver statt ScrollTrigger: feuert zuverlässig, auch wenn sich die Seitenlänge (Browserleiste,
-  // Akkordeons, andere Pins) nach der Messung ändert. Sicherheitsnetz: nach 6 s ist alles sichtbar, was im Bild steht.
-  document.querySelectorAll<HTMLElement>('[data-frage]').forEach((box) => {
-    const mm = gsap.matchMedia();
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const lines = box.querySelectorAll<HTMLElement>('[data-frage-line]');
-      const btn = box.querySelector<HTMLElement>('[data-frage-btn]');
-      gsap.set(lines, { y: 36, opacity: 0 });
-      if (btn) gsap.set(btn, { y: 18, autoAlpha: 0 });
-      const tl = gsap.timeline({ paused: true });
-      tl.to(lines, { y: 0, opacity: 1, duration: 1.15, ease: 'power3.out', stagger: 0.14 }, 0);
-      if (btn) tl.to(btn, { y: 0, autoAlpha: 1, duration: 0.9, ease: 'power2.out' }, 0.45);
-      const io = new IntersectionObserver(
-        (entries) => {
-          if (!entries.some((e) => e.isIntersecting)) return;
-          io.disconnect();
-          tl.play();
-        },
-        { rootMargin: '0px 0px -8% 0px' },
-      );
-      io.observe(box);
-      return () => {
-        io.disconnect();
-        tl.kill();
-        gsap.set([...lines, ...(btn ? [btn] : [])], { clearProps: 'transform,opacity,visibility' });
-      };
-    });
-  });
-</script>

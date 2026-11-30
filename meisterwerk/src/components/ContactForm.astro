@@ -18,7 +18,7 @@ const label = 'cursor-pointer pb-2.5 font-display text-small text-ink';
 const box = 'flex max-w-full basis-full';
 const field =
   'field min-h-10 max-w-full flex-1 basis-full p-3.75 text-body text-ink';
-const textField = `${field} font-[Arial]`;
+const textField = `${field} font-display`;
 const selectField = `${field} appearance-none py-3.75 pr-10 pl-3.75 text-body leading-[inherit] font-[inherit]`;
 
 const exklusive = variant === 'exklusive';
@@ -83,16 +83,16 @@ const zeitpunkte = ['Sofort', 'Innerhalb von 1 bis 3 Monaten', 'Innerhalb von 12
           <div class={box}>
             <div class="leading-[22.5px]">
               {arbeiten.map((a, i) => (
-                <span class="inline-block pr-2.5">
+                <span class="inline-flex min-h-11 items-center gap-2 pr-5">
                   <input
-                    class="relative top-0.5 m-0 mr-1"
+                    class="m-0 size-[18px] shrink-0 cursor-pointer accent-gold"
                     type="checkbox"
                     id={`kf-leistung-${i}`}
                     name="leistungen[]"
                     value={a}
                   />
                   <label
-                    class="inline cursor-pointer font-display text-small text-ink"
+                    class="inline cursor-pointer text-body text-ink"
                     for={`kf-leistung-${i}`}
                   >
                     {a}
@@ -141,7 +141,7 @@ const zeitpunkte = ['Sofort', 'Innerhalb von 1 bis 3 Monaten', 'Innerhalb von 12
           </label>
           <div class={box}>
             <input
-              class={`${field} text-small font-[Arial]`}
+              class={`${field} text-small font-display file:mr-4 file:cursor-pointer file:rounded-full file:border-0 file:bg-white file:px-5 file:py-2 file:font-display file:text-button file:font-semibold file:tracking-button file:text-ink file:uppercase hover:file:bg-fog`}
               type="file"
               id="kf-bilder"
               name="bilder[]"
@@ -230,7 +230,7 @@ const zeitpunkte = ['Sofort', 'Innerhalb von 1 bis 3 Monaten', 'Innerhalb von 12
       </label>
       <div class={box}>
         <textarea
-          class={`${field} font-[monospace]`}
+          class={`${field} font-display`}
           id="kf-nachricht"
           name="nachricht"
           rows="4"
@@ -250,7 +250,7 @@ const zeitpunkte = ['Sofort', 'Innerhalb von 1 bis 3 Monaten', 'Innerhalb von 12
     hidden
   ></p>
   <p class="mt-5 text-small text-muted">
-    Ihre Angaben verwenden wir nur zur Bearbeitung Ihrer Anfrage. Mehr dazu in der
+    Ihre Angaben verwenden wir nur zur Bearbeitung Ihrer Anfrage. Mehr dazu in der{' '}
     <a href={href(exklusive ? '/meisterwerk-exklusive/datenschutzerklaerung/' : '/datenschutzerklaerung/')} class="text-gold transition-colors duration-300 hover:text-ink">Datenschutzerklärung</a>.
   </p>
   <div data-turnstile-slot></div>

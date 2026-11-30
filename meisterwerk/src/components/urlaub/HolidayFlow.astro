@@ -25,7 +25,7 @@ const items = steps.map((s) => {
   <div class="mx-auto flex w-full max-w-page flex-col gap-12">
     <div class="flex max-w-[65ch] flex-col gap-3">
       <p class="font-display text-label font-medium tracking-label text-ink uppercase" data-anim="fadeIn">{label}</p>
-      <h2 class="font-display text-h2 text-balance text-gold" data-anim="fadeIn" data-anim-delay="100">{heading}</h2>
+      <h2 class="font-display text-h2 font-medium text-balance text-gold" data-anim="fadeIn" data-anim-delay="100">{heading}</h2>
     </div>
     <ul class:list={['grid gap-5', cols === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2 lg:grid-cols-4']}>
       {items.map((it, i) => (

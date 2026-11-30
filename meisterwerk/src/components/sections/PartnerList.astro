@@ -1,7 +1,8 @@
 ---
 /**
- * Partner- und Sponsorenliste (Original ce0397d: HTML-Block "Sponsor / Spenden / Partner / Hersteller").
- * Überschriften, darunter ein Raster aus Linkkarten mit Plus (ohne Linien).
+ * Partner- und Sponsorenliste: je Gruppe links die Überschrift, rechts eine ruhige Zeilenliste mit Haarlinien.
+ * Jede Zeile: Name (normale Schreibweise), Gewerk und Ort darunter bzw. daneben, kleiner Pfeil für den externen Link.
+ * Gruppen ohne Beschreibungen (Hersteller) stehen kompakt in zwei bis drei Spalten.
  */
 import type { PartnerGroup } from '../../data/pages/partner';
 
@@ -12,42 +13,57 @@ interface Props {
   tone?: 'white' | 'soft';
 }
 const { id = 'ce0397d', groups, tone = 'white' } = Astro.props;
-const card = tone === 'soft' ? 'bg-white hover:bg-black/5' : 'bg-soft hover:bg-black/5';
+// Namen standen im Original in Großbuchstaben: in normale Schreibweise bringen, Kürzel (GmbH, e.V., FSV …) bleiben
+const keep = /^(GmbH|e\.V\.|FSV|NRE|GH|E\.G\.I\.|KG|AG|MEGA|STO)$/i;
+const nice = (s: string) =>
+  s === s.toUpperCase()
+    ? s
+        .split(' ')
+        .map((w) => (keep.test(w) ? (/^gmbh$/i.test(w) ? 'GmbH' : /^e\.v\.$/i.test(w) ? 'e.V.' : w.toUpperCase()) : w.charAt(0) + w.slice(1).toLowerCase()))
+        .join(' ')
+    : s;
+const arrow =
+  '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false" class="size-4 shrink-0"><path d="M5 11 11 5" /><path d="M6 5h5v5" /></svg>';
 ---
 
 <section data-section={id} class:list={['px-page py-section', tone === 'soft' ? 'bg-soft' : 'bg-white']}>
-  <div class="mx-auto flex w-full max-w-page flex-col gap-16">
-    {groups.map((group) => (
-      <div class="flex flex-col gap-8">
-        <h2 class="font-display text-h2 font-medium text-ink">
-          {group.title}
-        </h2>
-        <div class="grid grid-cols-1 gap-5 min-[501px]:grid-cols-2 min-[801px]:grid-cols-3 min-[1101px]:grid-cols-4 min-[1401px]:grid-cols-5">
-          {group.links.map((link) => (
-            <a
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              class:list={['group/p flex items-center justify-between p-6 text-small text-ink transition-colors duration-300', card]}
-            >
-              <span class="block text-label tracking-label uppercase">
-                {link.name}
-                {link.sub && (
-                  <>
-                    <br />
-                    <small class="mt-1 block text-small tracking-normal text-muted normal-case">
-                      {link.sub}
-                    </small>
-                  </>
-                )}
-              </span>
-              <span class="ml-2.5 text-h4 font-extralight text-muted transition-transform duration-300 group-hover/p:scale-120 group-hover/p:text-black">
-                +
-              </span>
-            </a>
-          ))}
+  <div class="mx-auto flex w-full max-w-page flex-col gap-section">
+    {groups.map((group) => {
+      const withSub = group.links.some((l) => l.sub);
+      return (
+        <div class="grid gap-group lg:grid-cols-12">
+          <h2 class="font-display text-h2 font-medium text-gold lg:col-span-4">{group.title}</h2>
+          <ul
+            class:list={[
+              'border-t border-black/10 lg:col-span-8',
+              !withSub && 'grid sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3',
+            ]}
+          >
+            {group.links.map((link) => (
+              <li class="border-b border-black/10">
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class:list={[
+                    'group/p flex min-h-14 items-center justify-between gap-5 py-4 transition-colors duration-300 hover:text-gold',
+                    withSub ? 'sm:grid sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)_auto] sm:gap-8' : '',
+                  ]}
+                >
+                  <span class="min-w-0">
+                    <span class="block font-display text-h4 font-medium text-ink transition-colors duration-300 group-hover/p:text-gold">
+                      {nice(link.name)}
+                    </span>
+                    {link.sub && <span class="mt-1 block text-small text-muted sm:hidden">{link.sub}</span>}
+                  </span>
+                  {link.sub && <span class="hidden text-small text-muted sm:block">{link.sub}</span>}
+                  <span class="text-muted transition-transform duration-300 group-hover/p:translate-x-0.5 group-hover/p:-translate-y-0.5 group-hover/p:text-gold" set:html={arrow} />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
-    ))}
+      );
+    })}
   </div>
 </section>

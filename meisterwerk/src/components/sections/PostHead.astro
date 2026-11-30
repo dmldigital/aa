@@ -21,10 +21,10 @@ const { id = 'fced28b', title, category, categoryHref, date } = Astro.props;
       <p class="mb-3 font-display text-label font-medium tracking-label text-ink uppercase" data-anim="fadeIn">
         <a href={href(categoryHref)}>{category}</a>
       </p>
-      <h1 class="font-display text-h1 text-balance text-ink" data-anim="fadeInUp" data-anim-delay="100">
+      <h1 class="font-display text-h1 font-medium text-balance text-ink" data-anim="fadeInUp" data-anim-delay="100">
         {title}
       </h1>
-      <p class="mt-6 font-display text-lead text-ink" data-anim="fadeInUp" data-anim-delay="150">
+      <p class="mt-6 text-lead text-muted" data-anim="fadeInUp" data-anim-delay="150">
         <time>{date}</time>
       </p>
     </div>

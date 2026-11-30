@@ -25,7 +25,7 @@ const links = [
   <div class="mx-auto flex w-full max-w-page flex-col gap-group">
     <div class="flex max-w-[65ch] flex-col gap-text" data-anim="fadeInUp" data-anim-dur="fast">
       <p class="font-display text-label font-medium tracking-label text-ink uppercase">Mehr über Meisterwerk</p>
-      <h2 class="font-display text-h2 text-balance text-gold">Lernen Sie uns kennen</h2>
+      <h2 class="font-display text-h2 font-medium text-balance text-gold">Lernen Sie uns kennen</h2>
     </div>
     <nav aria-label="Mehr über Meisterwerk" class="flex flex-wrap gap-3" data-anim="fadeInUp" data-anim-dur="fast" data-anim-delay="100">
       {links.map((l) => <Button href={href(l.href)} variant="outline">{l.label}</Button>)}

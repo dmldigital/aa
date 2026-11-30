@@ -71,11 +71,14 @@ function animName(el: HTMLElement) {
   return el.dataset.anim || 'none';
 }
 
+/** Nur Bilder und Boxen mit Bild bewegen sich, Texte stehen sofort fest (Wunsch des Inhabers: keine Textanimationen) */
+const hasMedia = (el: HTMLElement) => el.matches('img, picture, video, canvas') || !!el.querySelector('img, picture, video, canvas');
+
 function initReveals() {
   document.querySelectorAll<HTMLElement>('[data-anim], [data-anim-mobile]').forEach((el) => {
     if (el.closest('[data-anim-manual]')) return;
     const name = animName(el);
-    if (reduced || name === 'none') {
+    if (reduced || name === 'none' || !hasMedia(el)) {
       el.style.visibility = 'visible';
       return;
     }

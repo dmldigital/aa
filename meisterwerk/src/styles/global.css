@@ -171,16 +171,22 @@
 /* Ausgangszustand für Scroll-Animationen (nur mit JavaScript) */
 @layer components {
   /* Textlink im Fließtext (interne Verlinkung, `lib/autolink.ts`): wie die Links im Text der Startseite */
+  /* Ein Stil für alle Links im Fließtext: Gold mit feiner Unterstreichung (auch ohne Farbe erkennbar), beim Überfahren dunkel */
   .inline-link {
     color: var(--color-gold);
-    text-decoration: none;
-    transition: color 0.3s;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, var(--color-gold) 45%, transparent);
+    text-underline-offset: 3px;
+    transition: color 0.3s, text-decoration-color 0.3s;
   }
   .inline-link:hover {
     color: var(--color-ink);
+    text-decoration-color: var(--color-ink);
   }
 
-  .js [data-anim]:not([data-anim='none']) {
+  /* Nur Blöcke mit Bild warten auf ihre Einblendung, Text ist sofort da (scripts/motion.ts) */
+  .js [data-anim]:not([data-anim='none']):has(img, picture, video, canvas) {
     visibility: hidden;
   }
   @media (width < theme(--breakpoint-md)) {
@@ -209,7 +215,8 @@
   }
   /* Einblenden beim Scrollen (scripts/reveal.ts setzt die Klasse is-in, mehrere gestaffelt über --d) */
   @media (prefers-reduced-motion: no-preference) {
-    .js [data-rv]:not(.is-in) {
+    /* Nur Blöcke mit Bild steigen auf, reiner Text steht sofort */
+    .js [data-rv]:not(.is-in):has(img, picture, video, canvas) {
       opacity: 0;
       transform: translateY(26px);
     }
@@ -338,13 +345,13 @@ html.menu-open {
 }
 
 /* Abstände der Stil-Referenz: Sektion oben und unten 64 / 96 / 128 px, Seitenrand 20 / 32 px */
-/* Formularfelder: weiche Fläche statt Rahmen oder Unterstrich, goldener Ring beim Eingeben */
+/* Formularfelder: weiche Fläche mit feiner Linie (auf Weiß gut erkennbar), goldener Ring beim Eingeben */
 @utility field {
   border: 0;
   border-radius: 0;
   background-color: rgb(9 4 2 / 0.045);
   padding-inline: 1rem;
-  box-shadow: inset 0 0 0 1.5px transparent;
+  box-shadow: inset 0 0 0 1px rgb(9 4 2 / 0.16);
   outline: none;
   transition: box-shadow 0.3s ease, background-color 0.3s ease;
   &:focus {
@@ -355,4 +362,9 @@ html.menu-open {
 
 @utility px-page {
   padding-inline: var(--space-gutter);
+}
+
+/* „Sie haben Fragen? Lassen Sie uns reden.“ im Fuß nur, wenn auf der Seite nicht schon ein Formular steht (sonst doppelter Aufruf) */
+body:has(main form) footer [data-frage] {
+  display: none;
 }

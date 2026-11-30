@@ -187,3 +187,6 @@
   .tb--ui *,.tb--ui *::before,.tb--ui *::after{transition-duration:.01s!important;transition-delay:0s!important}
 }
 
+
+/* Fließtext in den Tabs in DM Sans wie überall (die Tab-Liste setzt sonst Urbanist auf alles darin) */
+.tb-inner,.tb-answer,.tb-lede{font-family:var(--font-body)}

@@ -159,7 +159,7 @@ const timelineTitle = profile.timeline?.heading ?? '';
         <div slot="after" class="bg-soft px-page pt-group pb-stack">
           <div class="mx-auto w-full max-w-page">
             <p class="eyebrow">{mottoFact.label}</p>
-            <p class="mt-text font-display text-h2 font-medium text-ink" set:html={quoteHtml} />
+            <p class="mt-text font-display text-h2 font-medium text-gold" set:html={quoteHtml} />
             {quoteNote && <p class="mt-text text-body text-muted" set:html={quoteNote} />}
           </div>
         </div>
@@ -271,20 +271,6 @@ const timelineTitle = profile.timeline?.heading ?? '';
   .pm,
   .pn {
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  /* Kopf: Auftritt beim Laden (profile.ts); Einblenden beim Scrollen steht in global.css */
-  @media (prefers-reduced-motion: no-preference) {
-    .js .ph-name:not(.is-go) .ph-word {
-      visibility: hidden;
-    }
-    .js [data-ph-fade] {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-    .js .ph-rule {
-      transform: scaleX(0);
-    }
   }
 
   /* ---------- Kopf ---------- */
@@ -557,7 +543,7 @@ const timelineTitle = profile.timeline?.heading ?? '';
     top: -0.12em;
     left: -0.04em;
     color: var(--color-gold);
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--font-display);
     font-size: clamp(140px, 26vw, 300px);
     line-height: 1;
     font-weight: 400;

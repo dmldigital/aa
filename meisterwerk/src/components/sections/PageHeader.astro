@@ -38,8 +38,8 @@ const { label, title, lead, paragraphs = [], button, buttons = [], image, imageA
       {label && (
         <p class="mb-3 font-display text-label font-medium tracking-label text-ink uppercase" data-anim="fadeIn">{label}</p>
       )}
-      <h1 class="font-display text-h1 text-balance text-ink" data-anim="fadeInUp" data-anim-delay="100">{title}</h1>
-      {lead && <p class="mt-6 max-w-[65ch] font-display text-lead text-ink" data-anim="fadeInUp" data-anim-delay="150">{lead}</p>}
+      <h1 class="font-display text-h1 font-medium text-balance text-ink" data-anim="fadeInUp" data-anim-delay="100">{title}</h1>
+      {lead && <p class="mt-6 max-w-[65ch] text-lead text-muted" data-anim="fadeInUp" data-anim-delay="150">{lead}</p>}
       {paragraphs.length > 0 && (
         <div class="mt-4 flex max-w-[65ch] flex-col gap-4 text-body" data-anim="fadeInUp" data-anim-delay="200">
           {paragraphs.map((p) => <p set:html={p} />)}
