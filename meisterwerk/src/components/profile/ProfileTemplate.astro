@@ -174,7 +174,6 @@ const timelineTitle = profile.timeline?.heading ?? '';
     <div class="pm-wrap">
       {mottoFact && (
         <div class="pm-head">
-          <span class="pm-mark" aria-hidden="true">“</span>
           <p data-rv class="eyebrow">{mottoFact.label}</p>
           <blockquote data-pm-quote class="pm-quote">
             <span class="pm-sr">{strip(quoteHtml)}</span>
@@ -371,6 +370,13 @@ const timelineTitle = profile.timeline?.heading ?? '';
     aspect-ratio: 3 / 4;
     width: 100%;
   }
+  /* Tablet: Porträt nicht bildschirmfüllend, Name und Text bleiben im ersten Blick */
+  @media (width >= theme(--breakpoint-md)) and (width < theme(--breakpoint-lg)) {
+    .ph-photo {
+      aspect-ratio: 4 / 3;
+      max-height: 60svh;
+    }
+  }
   .ph-photo .ph-img {
     display: block;
     width: 100%;
@@ -540,7 +546,7 @@ const timelineTitle = profile.timeline?.heading ?? '';
   }
   .pm-mark {
     position: absolute;
-    top: -0.12em;
+    top: -0.2em;
     left: -0.04em;
     color: var(--color-gold);
     font-family: var(--font-display);
@@ -817,7 +823,7 @@ const timelineTitle = profile.timeline?.heading ?? '';
   }
   @media (width >= theme(--breakpoint-lg)) {
     .pn-list {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 0 24px;
     }
   }

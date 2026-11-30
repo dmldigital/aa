@@ -114,6 +114,10 @@ const items = [...list.matchAll(/<li>\s*(?:<p>)?([\s\S]*?)(?:<\/p>)?\s*<\/li>/g)
     .sb-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    /* Ungerade Anzahl: die letzte Karte nimmt die ganze Breite, keine einzelne Karte mit Lücke daneben */
+    .sb-card:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
   }
   @media (width >= theme(--breakpoint-lg)) {
     .sb-inner {

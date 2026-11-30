@@ -33,7 +33,7 @@ const card = tone === 'soft' ? 'bg-white' : 'bg-soft';
           <div class:list={['w-full', colWidth]}>
             <div data-acc class="group/acc mb-5">
               <div class:list={['relative z-2 flex items-center justify-between gap-4 px-6 py-5 md:px-8', card]}>
-                <h3 class="font-display text-h4 text-ink uppercase">
+                <h3 class="min-w-0 font-display text-h4 text-ink uppercase">
                   {c.title}
                 </h3>
                 <button
@@ -41,7 +41,7 @@ const card = tone === 'soft' ? 'bg-white' : 'bg-soft';
                   aria-expanded="false"
                   class="flex cursor-pointer items-center gap-3 text-label text-muted uppercase after:absolute after:inset-0 after:content-['']"
                 >
-                  <span data-acc-label>Mehr erfahren</span>
+                  <span data-acc-label class="sr-only">Mehr erfahren</span>
                   <span
                     aria-hidden="true"
                     class="text-h4 transition-transform duration-800 ease-[cubic-bezier(0.65,0,0.35,1)] group-data-[open]/acc:rotate-45"

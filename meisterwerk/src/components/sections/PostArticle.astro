@@ -45,6 +45,10 @@ const info = [
   { label: 'Zeitspanne', value: post.info.duration },
   { label: 'Quadratmeter', value: post.info.area },
 ];
+// Galerie ohne das Titelbild (sonst steht es doppelt), Alt-Texte bleiben ihren Bildern zugeordnet
+const gallery = post.gallery
+  .map((src, i) => ({ src, alt: post.galleryAlts?.[i] }))
+  .filter((p) => p.src.src !== post.image.src);
 ---
 
 <section
@@ -116,12 +120,12 @@ const info = [
     <!-- Galerie (Original: 3 Spalten bei wenigen Bildern, sonst 2; Abstand 30, am Handy 10) -->
     <Gallery
       id="838a0e7"
-      items={post.gallery}
+      items={gallery.map((p) => p.src)}
       {columns}
       layout={galleryLayout}
       gap={[30, 30, 10]}
       alt={post.title}
-      alts={post.galleryAlts}
+      alts={gallery.map((p) => p.alt)}
       rootClass=""
       innerClass="max-w-none"
     />
