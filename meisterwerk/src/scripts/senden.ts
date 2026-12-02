@@ -5,6 +5,8 @@
  * - Testmodus: Ohne Site-Key (Vorschau auf GitHub Pages, dort gibt es keine Functions) wird nichts gesendet,
  *   das Formular meldet Erfolg mit dem Hinweis `test`.
  */
+import { anzeigenKennung } from './anzeigen-kennung';
+
 export type Zeile = { label: string; value: string };
 export type Ergebnis = { ok: boolean; test?: boolean; ref?: string; error?: string };
 
@@ -118,7 +120,14 @@ export async function senden(o: {
   fd.append('name', o.name);
   fd.append('email', o.email ?? '');
   fd.append('telefon', o.telefon ?? '');
-  fd.append('daten', JSON.stringify(o.zeilen.filter((z) => z.value)));
+  // Herkunft: Kam der Besuch über eine Google-Anzeige (Klick-Kennung in der Adresse) oder von einer Anzeigen-Zielseite, steht das in der Anfrage
+  const kennung = anzeigenKennung();
+  const quelle = kennung
+    ? `Google-Anzeige (${kennung.name}=${kennung.wert})`
+    : location.pathname.startsWith('/anfrage/')
+      ? 'Anzeigen-Zielseite (ohne Klick-Kennung)'
+      : '';
+  fd.append('daten', JSON.stringify([...o.zeilen, ...(quelle ? [{ label: 'Quelle', value: quelle }] : [])].filter((z) => z.value)));
   fd.append('website', falle);
   try {
     fd.append('cf-turnstile-response', await token(o.form));

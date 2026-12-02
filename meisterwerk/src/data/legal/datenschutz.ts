@@ -71,7 +71,7 @@ export const privacySections: LegalSection[] = [
     id: 'formulare',
     title: 'Kontaktformular, Kurznachricht und Projektanfrage',
     html: `
-      <p>Wenn Sie uns über eines der Formulare schreiben, verarbeiten wir die Angaben, die Sie eintragen: Name, E-Mail-Adresse und Telefonnummer, Ihre Nachricht, die Angaben zu Ihrem Vorhaben und gegebenenfalls Fotos, die Sie hochladen. Pflichtfelder sind gekennzeichnet. Zusätzlich speichern wir, auf welcher Seite Sie das Formular abgeschickt haben, und den Zeitpunkt.</p>
+      <p>Wenn Sie uns über eines der Formulare schreiben, verarbeiten wir die Angaben, die Sie eintragen: Name, E-Mail-Adresse und Telefonnummer, Ihre Nachricht, die Angaben zu Ihrem Vorhaben und gegebenenfalls Fotos, die Sie hochladen. Pflichtfelder sind gekennzeichnet. Zusätzlich speichern wir, auf welcher Seite Sie das Formular abgeschickt haben, und den Zeitpunkt.${ads ? ' Kam Ihr Besuch über eine Google-Anzeige, steht die Klick-Kennung dieser Anzeige in der Adresse der Seite. Wir speichern sie zusammen mit Ihrer Anfrage, um zu erkennen, welche Anfragen aus Anzeigen stammen. Dafür wird nichts in Ihrem Browser gespeichert.' : ''}</p>
       <h3>So läuft die Übertragung</h3>
       <ul>
         <li>Ihre Angaben gehen verschlüsselt an eine Funktion auf den Servern von Cloudflare (siehe „Hosting“).</li>
