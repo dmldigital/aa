@@ -219,7 +219,7 @@ export function mailBetrieb(a: Anfrage, logo: string): Mail {
     a.bilder ? karte(p(bilderText(a), { farbe: C.ink, abstand: '0' }), '20px 24px') : '',
     a.art !== 'schnell' ? h2('Nächste Schritte') : '',
     a.art !== 'schnell'
-      ? schritte(['Kunde innerhalb von 24 Stunden kontaktieren', 'Besichtigungstermin vereinbaren', 'Kostenvoranschlag erstellen', 'Bei Auftrag den Ausführungstermin planen'])
+      ? schritte(['Kunde innerhalb von 48 Stunden kontaktieren', 'Besichtigungstermin vereinbaren', 'Kostenvoranschlag erstellen', 'Bei Auftrag den Ausführungstermin planen'])
       : '',
     p(
       a.email
@@ -246,7 +246,7 @@ export function mailKunde(a: Anfrage, logo: string): Mail {
   const schnell = a.art === 'schnell';
   const subject = `Ihre Anfrage bei ${marke(a)}`;
   const uebersicht = a.zeilen.filter((z) => !/^(Name|E-Mail|Rufnummer|Telefon|Telefon oder E-Mail)$/i.test(z.label));
-  const frist = schnell ? 'zeitnah' : 'innerhalb von höchstens 2 Werktagen';
+  const frist = schnell ? 'zeitnah' : 'innerhalb von 48 Stunden';
   const einleitung = schnell
     ? 'vielen Dank für Ihre Nachricht. Wir lesen sie persönlich und melden uns zeitnah bei Ihnen.'
     : `vielen Dank für Ihr Vertrauen. Wir sehen uns Ihr Vorhaben genau an und melden uns ${frist} bei Ihnen.`;

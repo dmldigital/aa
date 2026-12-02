@@ -13,7 +13,7 @@ export const faqs: Faq[] = [
       {
         type: 'p',
         parts: [
-          'Wir führen sämtliche Maler- und Lackierarbeiten im Innen- und Außenbereich aus. Dazu gehören: Streichen, Lackieren, Tapezieren, Verputzen, Dämmen, Schimmelsanierung, Trockenbau und Bodenverlegung. Zudem haben wir eine eigene Abteilung, die auf Spachteltechniken und fugenlose Oberflächen spezialisiert ist. Mehr Informationen finden Sie unter ',
+          'Wir führen sämtliche Maler- und Lackierarbeiten im Innen- und Außenbereich aus. Dazu gehören: Streichen, Lackieren, Tapezieren und Verputzen. Als Meisterbetrieb übernehmen wir außerdem kleinere Arbeiten rund um Ihr Projekt, zum Beispiel Dämmarbeiten, Schimmelsanierung, eine abgehängte Decke, einen Vinyl- oder Laminatboden oder bei fugenlosen Bädern den Estrich mit Gefälle und Abdichtung. Große Trockenbau- oder Bodenprojekte gehören nicht zu unserem Angebot. Zudem haben wir eine eigene Abteilung, die auf Spachteltechniken und fugenlose Oberflächen spezialisiert ist. Mehr Informationen finden Sie unter ',
           { text: 'meisterwerk-exklusive.de', href: 'https://meisterwerk-exklusive.de/' },
           '.',
           { br: true },
@@ -66,7 +66,7 @@ export const faqs: Faq[] = [
           { text: 'Brillux', href: 'https://www.brillux.de/' },
           ' und ',
           { text: 'Sto', href: 'https://www.sto.de/s/' },
-          ', zwei deutsche Premium-Hersteller. Mit dieser Auswahl können wir für jedes Objekt und jede Anforderung das passende Produkt anbieten, inklusive Service und Produktgarantie.',
+          ', zwei deutsche Premium-Hersteller. Mit dieser Auswahl können wir für jedes Objekt und jede Anforderung das passende Produkt anbieten, inklusive Service und Beratung.',
         ],
       },
     ],
@@ -83,12 +83,12 @@ export const faqs: Faq[] = [
     ],
   },
   {
-    q: 'Wie viele Jahre Garantie erhalte ich?',
+    q: 'Welche Gewährleistung erhalte ich auf die Arbeiten?',
     a: [
       {
         type: 'p',
         parts: [
-          'Als Meisterbetrieb stehen wir für Qualität und Langlebigkeit. Auf unsere Arbeiten geben wir in der Regel 5 Jahre Gewährleistung nach BGB. Zusätzlich profitieren Sie von den Produktgarantien unserer Premium-Partner Brillux und Sto.',
+          'Als Meisterbetrieb stehen wir für Qualität und Langlebigkeit. Auf unsere Arbeiten gilt die gesetzliche Gewährleistung. Sie dauert je nach Leistung und behandelter Oberfläche zwischen 1 und 5 Jahren und unterscheidet sich zwischen Renovierung und Neuerstellung. Die genaue Dauer nennen wir Ihnen im Angebot. Eine eigene zusätzliche Garantie geben wir nicht.',
         ],
       },
     ],
@@ -125,7 +125,7 @@ export const faqs: Faq[] = [
       {
         type: 'p',
         parts: [
-          'Am einfachsten telefonisch, per E-Mail oder über unser Kontaktformular. Wir melden uns innerhalb von 24 Stunden bei Ihnen zurück.',
+          'Am einfachsten telefonisch, per E-Mail oder über unser Kontaktformular. Wir melden uns innerhalb von 48 Stunden bei Ihnen zurück.',
         ],
       },
     ],

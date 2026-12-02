@@ -54,7 +54,7 @@ export const team: Member[] = [
 
 export const founder: Member = {
   name: 'Vincenzo Fortino',
-  role: 'Gründer',
+  role: 'Vater und Fliesenleger',
   href: '/studio/#gedenken',
   img: vincenzo,
   alt: 'In Erinnerung an Vincenzo Fortino. Meisterwerk Ludwigsburg.',
@@ -87,11 +87,11 @@ export const timeline = [
     text: 'Umzug in eine eigene Werk­statt in Aldingen, während das Büro zu Hause blieb.',
   },
   {
-    date: '2017–2024',
+    date: '2017–2023',
     text: 'Dritter Standort in Bitten­feld mit Show­room eröffnet und neue Werk­statt in Freiberg etabliert.',
   },
   {
-    date: '2024',
+    date: '2023',
     text: 'Zentrali­sierung aller Bereiche in Freiberg unter einem Dach: Büro, Lager, Show­room und Werk­statt.',
   },
 ];

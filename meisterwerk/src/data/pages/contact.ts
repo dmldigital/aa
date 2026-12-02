@@ -42,7 +42,7 @@ export const contactPages: Record<'kontakt' | 'schnellkontakt' | 'exklusive', Co
     form: 'project',
     formIntro: {
       heading: 'Jetzt Projekt starten',
-      text: 'Sie haben eine klare Vorstellung oder nur eine grobe Idee? Kein Problem, wir begleiten Sie vom ersten Entwurf bis zum fertigen Meisterwerk. Nutzen Sie das Formular, um uns Ihr Projekt zu schildern. Ob exklusive Möbel, Innenausbau oder individuelle Sonderanfertigung: Wir melden uns zeitnah bei Ihnen zurück, persönlich, transparent und professionell.',
+      text: 'Sie haben eine klare Vorstellung oder nur eine grobe Idee? Kein Problem, wir begleiten Sie vom ersten Entwurf bis zum fertigen Meisterwerk. Nutzen Sie das Formular, um uns Ihr Projekt zu schildern. Wir melden uns innerhalb von 48 Stunden bei Ihnen zurück, persönlich, transparent und professionell.',
     },
   },
   schnellkontakt: {
@@ -79,7 +79,7 @@ export const contactPages: Record<'kontakt' | 'schnellkontakt' | 'exklusive', Co
     form: 'exklusive',
     formIntro: {
       heading: 'Jetzt Projekt starten',
-      text: 'Sie haben eine klare Vorstellung oder nur eine grobe Idee? Kein Problem, wir begleiten Sie vom ersten Entwurf bis zum fertigen Meisterwerk. Nutzen Sie das Formular, um uns Ihr Projekt zu schildern. Ob exklusive Möbel, Innenausbau oder individuelle Sonderanfertigung: Wir melden uns zeitnah bei Ihnen zurück, persönlich, transparent und professionell.',
+      text: 'Sie haben eine klare Vorstellung oder nur eine grobe Idee? Kein Problem, wir begleiten Sie vom ersten Entwurf bis zum fertigen Meisterwerk. Nutzen Sie das Formular, um uns Ihr Projekt zu schildern. Wir melden uns innerhalb von 48 Stunden bei Ihnen zurück, persönlich, transparent und professionell.',
     },
   },
 };

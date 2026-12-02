@@ -90,7 +90,7 @@ export const accordions: Accordion[] = [
       {
         heading: 'Ausstattung',
         items: compare(
-          'Mehr als 60 moderne Maschinen &amp; Geräte. Dank neuester Technik verkürzen wir die Baustellendauer um bis zu 70 %, das bedeutet: schnellere Fertigstellung, weniger Belastung für Sie und eine raschere Rückkehr in den Alltag.',
+          'Mehr als 60 moderne Maschinen &amp; Geräte. Nach unserer Erfahrung arbeiten wir damit auf großen Flächen im Schnitt dreimal so schnell: Mit dem Airless-Gerät streichen wir rund 1.000 m² am Tag statt 300 bis 400 m² mit der Rolle, beim Spachteln und Verputzen schaffen wir mit Maschine 300 bis 400 m² statt etwa 100 m² von Hand. Das bedeutet schnellere Fertigstellung, weniger Belastung für Sie und eine raschere Rückkehr in den Alltag.',
           'Oft veraltete oder wenige Geräte, dadurch längere Baustellenzeiten',
         ),
       },
